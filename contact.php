@@ -27,6 +27,38 @@ if (!empty($_POST['company'])) {
 function clean($v) {
     return trim(preg_replace('/[\r\n]+/', ' ', strip_tags((string)$v)));
 }
+
+// ---- Job application (Careers page) ----
+if (($_POST['form_type'] ?? '') === 'job') {
+    $fields = [
+        'Name' => 'name', 'Phone' => 'phone', 'Email' => 'email',
+        '18 or older' => 'adult', 'City' => 'city',
+        'English level' => 'english', 'Repair experience' => 'experience',
+        'Appliances' => 'appliances', 'EPA 608 certified' => 'epa',
+        'Own vehicle' => 'car', 'Own tools' => 'tools',
+        'US work authorization' => 'work_auth', 'Can start' => 'start',
+        'About' => 'about',
+    ];
+    $v = [];
+    foreach ($fields as $label => $key) {
+        $raw = $_POST[$key] ?? '';
+        $v[$label] = clean(is_array($raw) ? implode(', ', $raw) : $raw);
+    }
+    if ($v['Name'] === '' || preg_match_all('/\d/', $v['Phone']) < 7) {
+        http_response_code(422);
+        echo json_encode(['ok' => false, 'error' => 'missing']);
+        exit;
+    }
+    $body = "New technician application from the website.\n\n";
+    foreach ($v as $label => $val) {
+        if ($val !== '') $body .= str_pad("$label:", 24) . "$val\n";
+    }
+    $body .= "\nSubmitted: " . date('Y-m-d H:i:s') . " (server time)\n";
+    $headers  = "From: $site <$from>\r\nReply-To: $from\r\nContent-Type: text/plain; charset=utf-8\r\n";
+    $sent = @mail($to, "Job application: {$v['Name']} ({$v['Repair experience']})", $body, $headers, "-f$from");
+    echo json_encode(['ok' => (bool)$sent]);
+    exit;
+}
 $name      = clean($_POST['name']      ?? '');
 $phone     = clean($_POST['phone']     ?? '');
 $address   = clean($_POST['zip'] ?? ($_POST['address'] ?? ''));
