@@ -1520,3 +1520,55 @@ a.ct-card:hover { transform: translateY(-3px); box-shadow: var(--sh-lg); border-
 .mf-cta:hover, .mf-cta:focus-visible { background: var(--orange); color: #fff; }
 .mf-cta:hover svg { transform: translateX(3px); }
 #map.ends-fade { padding-bottom: calc(var(--rd1) + 40px); }
+
+/* Service pages: brand notes, parts table, tips, related services */
+.svc-brands { background: var(--bg); }
+.svc-parts { background: #fff; }
+.sb-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(36px, 6vw, 88px); align-items: start; }
+.sb-head { position: sticky; top: 120px; }
+.sb-head .lead { margin-top: 18px; }
+.sb-note { margin-top: 16px; color: var(--muted); }
+.sb-note a { color: var(--cobalt); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.sb-list { background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 8px clamp(20px, 2.6vw, 34px) 28px; }
+.sb-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 28px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.sb-row h3 { font-size: 1.12rem; letter-spacing: -.01em; line-height: 1.35; }
+.sb-row p, .sb-also { font-size: .98rem; color: var(--muted); }
+.sb-also { padding-top: 22px; }
+.sp-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
+.sp-table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; font-size: .96rem; text-align: left; }
+.sp-table th, .sp-table td { padding: 16px 22px; vertical-align: top; border-bottom: 1px solid var(--line); }
+.sp-table tbody tr:last-child > * { border-bottom: 0; }
+.sp-table thead th { background: var(--navy); color: #fff; font-weight: 600; border-bottom: 0; }
+.sp-table tbody th { width: 28%; font-weight: 600; color: var(--ink); }
+.sp-table td { color: var(--muted); }
+.sp-table tbody tr:nth-child(even) > * { background: var(--bg); }
+.sp-tips { position: sticky; top: 120px; padding: 28px 26px; border-radius: var(--r-lg); background: var(--navy); color: rgba(255,255,255,.84); }
+.sp-tips h3 { color: #fff; font-size: 1.3rem; margin-bottom: 14px; }
+.sp-tips ul { display: grid; gap: 12px; margin: 0 0 24px; padding-left: 18px; list-style: disc; font-size: .96rem; }
+.sp-tips li::marker { color: var(--sky); }
+.rel-h { margin: clamp(44px, 5vw, 64px) 0 20px; font-size: clamp(1.4rem, 2.2vw, 1.8rem); }
+.rel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.rel-tile { display: flex; align-items: center; gap: 16px; padding: 12px 18px 12px 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg); transition: background .25s, border-color .25s, box-shadow .25s; }
+.rel-tile:hover { background: #fff; border-color: var(--sky-200); box-shadow: var(--sh-sm); }
+.rel-tile img { width: 76px; height: 76px; flex: none; object-fit: cover; border-radius: var(--r-xs); }
+.rel-tile span { flex: 1; min-width: 0; }
+.rel-tile b { display: block; color: var(--navy); font-size: 1.04rem; }
+.rel-tile small { display: block; margin-top: 3px; font-size: .86rem; line-height: 1.4; color: var(--muted); }
+.rel-tile .arrow { width: 18px; height: 18px; flex: none; color: var(--cobalt); }
+@media (max-width: 1020px) {
+  .sb-grid, .sp-grid { grid-template-columns: 1fr; }
+  .sb-head, .sp-tips { position: static; }
+  .rel-grid { grid-template-columns: 1fr; gap: 12px; }
+}
+@media (max-width: 640px) {
+  .sb-row { grid-template-columns: 1fr; }
+  .sp-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sp-table, .sp-table tbody, .sp-table tr, .sp-table th, .sp-table td { display: block; width: 100%; }
+  .sp-table tbody tr { padding: 16px 18px; border-bottom: 1px solid var(--line); }
+  .sp-table tbody tr:last-child { border-bottom: 0; }
+  .sp-table tbody tr:nth-child(even) { background: var(--bg); }
+  .sp-table tbody th, .sp-table td { width: 100%; padding: 0; border: 0; }
+  .sp-table tbody th { margin-bottom: 6px; }
+  .sp-table td::before { content: attr(data-l) ": "; font-weight: 600; color: var(--text); }
+}
+main p a[href*="services/"]:not(.btn), main p a[href="./#commercial"] { color: var(--cobalt); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
