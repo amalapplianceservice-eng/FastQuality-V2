@@ -276,7 +276,8 @@ h1, h2, h3, h4 { font-family: var(--f-head); color: var(--ink); line-height: 1.0
 .hl-underline { position: absolute; left: 0; width: 100%; bottom: -.1em; height: .2em; color: var(--orange); overflow: visible; }
 .hl-underline path { stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 1.2s .9s var(--ease) forwards; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
-.hero-sub { margin-top: 26px; font-size: clamp(1.04rem, 1.35vw, 1.18rem); color: rgba(255,255,255,.74); max-width: 56ch; }
+.hero-sub { margin-top: 26px; font-size: clamp(1.04rem, 1.35vw, 1.18rem); color: rgba(255,255,255,.74); max-width: 56ch; text-wrap: pretty; }
+.hero-sub .nb { white-space: nowrap; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
 
 .hero-trust { display: flex; flex-wrap: wrap; gap: 0; margin-top: 44px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.12); }
