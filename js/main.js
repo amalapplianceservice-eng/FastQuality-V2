@@ -607,4 +607,52 @@
     show(0); progress();
   })();
 
+  /* ---------- Section links: land exactly on the target ----------
+     Images and the reviews widget load while the page scrolls and push sections down,
+     so the target is re-measured on every frame and kept in place for a moment after. */
+  (function () {
+    var root = document.scrollingElement || doc, run = 0;
+    var stop = function () { run++; };
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (t) { window.addEventListener(t, stop, { passive: true, capture: true }); });
+    var goal = function (el) {
+      var shell = document.querySelector('.header-shell');
+      var top = shell ? Math.max(shell.offsetHeight + 24, 0) : 96;
+      /* service area: the whole block goes right under the header, with no empty space above it */
+      var grid = el.id === 'map' && el.querySelector('.area-grid');
+      if (window.innerWidth <= 760) top -= 8;
+      var y = (grid || el).getBoundingClientRect().top + window.pageYOffset - top - (grid ? 8 : 4);
+      return Math.max(0, Math.min(Math.round(y), root.scrollHeight - window.innerHeight));
+    };
+    var go = function (el, smooth) {
+      var id = ++run, from = window.pageYOffset, t0 = performance.now(), dur = smooth ? 900 : 0;
+      var frame = function (now) {
+        if (id !== run) return;
+        var t = dur ? Math.max(0, Math.min(1, (now - t0) / dur)) : 1, y = goal(el);
+        var k = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        var next = from + (y - from) * k;
+        if (Math.abs(next - window.pageYOffset) > 1) window.scrollTo({ top: next, behavior: 'instant' });
+        if (now - t0 < dur + 4000) requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    };
+    var target = function (hash) {
+      if (!hash || hash === '#book' || hash === '#main') return null;
+      var el = document.getElementById(hash.slice(1));
+      return el && el.tagName === 'SECTION' ? el : null;
+    };
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="#"]');
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.origin !== location.origin || a.pathname !== location.pathname) return;
+      var el = target(a.hash);
+      if (!el) return;
+      e.preventDefault();
+      if (location.hash !== a.hash) history.pushState(null, '', a.hash);
+      if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+      el.focus({ preventScroll: true });
+      go(el, !reduceMotion);
+    });
+    var first = target(location.hash);
+    if (first) window.addEventListener('load', function () { if (!run) go(first, false); });
+  })();
+
 })();

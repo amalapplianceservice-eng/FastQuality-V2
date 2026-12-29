@@ -1572,3 +1572,23 @@ a.ct-card:hover { transform: translateY(-3px); box-shadow: var(--sh-lg); border-
   .sp-table td::before { content: attr(data-l) ": "; font-weight: 600; color: var(--text); }
 }
 main p a[href*="services/"]:not(.btn), main p a[href="./#commercial"] { color: var(--cobalt); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Client edit: the whole service-area block fits the screen under the header after a jump */
+section[tabindex="-1"]:focus { outline: none; }
+@media (min-width: 1025px) and (max-height: 770px) {
+  .area-card { padding: 24px 28px; }
+  .area-card .h2 { font-size: clamp(2rem, 3.2vw, 2.7rem); }
+  .area-card .lead { margin-top: 12px; }
+  .area .city-chip.area-all { margin-top: 18px; }
+  .area .city-chips { margin-bottom: 20px; }
+  .map-embed { min-height: 420px; }
+}
+@media (min-width: 1025px) and (max-height: 700px) {
+  .area-card { padding: 16px 24px; }
+  .area-card .h2 { font-size: 2rem; }
+  .area-card .lead { margin-top: 8px; font-size: 1rem; }
+  .area .city-chip.area-all { margin-top: 12px; padding: 8px 18px; }
+  .area .city-chips { margin-top: 10px; margin-bottom: 14px; gap: 6px; }
+  .area .city-chip { padding-block: 6px; }
+  .map-embed { min-height: 360px; }
+}
